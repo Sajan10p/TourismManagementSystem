@@ -1,0 +1,49 @@
+﻿@model IEnumerable<TourismManagementSystem.Models.Booking>
+
+@{
+    ViewData["Title"] = "My Bookings";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4 text-center">My Bookings</h2>
+    <a asp-controller="Home" asp-action="TOuristDashboard" class="btn btn-secondary">
+        ← Back
+    </a>
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">You have no bookings yet.</div>
+    }
+    else
+    {
+        <table class="table table-striped table-bordered">
+            <thead class="table-dark">
+                <tr>
+                    <th>Package</th>
+                    <th>Tour Date</th>
+                    <th>Booking Date</th>
+                    <th>Group Size</th>
+                    <th>Status</th>
+                    <th>Payment</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var booking in Model)
+                {
+                    <tr>
+                        <td>@booking.TourPackage?.Title</td>
+                        <td>@booking.TourPackage?.AvailableDate.ToShortDateString()</td>
+                        <td>@booking.BookingDate.ToShortDateString()</td>
+                        <td>@booking.GroupSize</td>
+                        <td>@booking.Status</td>
+                        <td>@(booking.PaymentReceived ? "Received" : "Pending")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

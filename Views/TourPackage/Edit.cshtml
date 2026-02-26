@@ -1,0 +1,27 @@
+﻿@model TourPackage
+<a asp-controller="Home" asp-action="TravelAgencyDashboard" class="btn btn-secondary">
+    ← Back to Dashboard
+</a>
+<h2>Edit Tour Package</h2>
+
+<form asp-action="Edit" enctype="multipart/form-data">
+    <input type="hidden" asp-for="TourPackageId" />
+
+    <div class="mb-3">
+        <label>Title</label>
+        <input asp-for="Title" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label>Description</label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+    </div>
+    <div class="mb-3">
+        <label>Price</label>
+        <input asp-for="Price" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label>Update Image</label>
+        <input type="file" name="Image" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary">Update</button>
+</form>

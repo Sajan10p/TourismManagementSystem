@@ -1,0 +1,24 @@
+﻿@model TourPackage
+<a asp-controller="Home" asp-action="TravelAgencyDashboard" class="btn btn-secondary">
+    ← Back to Dashboard
+</a>
+<h2 class="text-danger">Delete Tour Package</h2>
+
+<div class="alert alert-warning">
+    <p>Are you sure you want to delete the following tour package?</p>
+</div>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <h5 class="card-title">@Model.Title</h5>
+        <p class="card-text">@Model.Description</p>
+        <p class="card-text"><strong>Price:</strong> $@Model.Price</p>
+        <img src="@Model.ImagePath" width="300" class="img-thumbnail" />
+    </div>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="TourPackageId" />
+    <button type="submit" class="btn btn-danger">Yes, Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

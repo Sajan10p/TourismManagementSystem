@@ -1,0 +1,55 @@
+﻿@model IEnumerable<TourismManagementSystem.Models.Booking>
+
+@{
+    ViewData["Title"] = "Bookings on My Packages";
+}
+<a asp-controller="Home" asp-action="TravelAgencyDashboard" class="btn btn-secondary">
+        ← Back
+        </a>
+<div class="container mt-5">
+    <h2 class="mb-4 text-center">Bookings Received</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">No bookings have been made on your packages yet.</div>
+    }
+    else
+    {
+        <table class="table table-bordered table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Package</th>
+                    <th>Tourist Name</th>
+                    <th>Phone</th>
+                    <th>Group Size</th>
+                    <th>Note</th>
+                    <th>Status</th>
+                    <th>Payment</th>
+                    <th>Booking Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var booking in Model)
+                {
+                    <tr>
+                        <td>@booking.TourPackage?.Title</td>
+                        <td>@booking.FullName</td>
+                        <td>@booking.PhoneNumber</td>
+                        <td>@booking.GroupSize</td>
+                        <td>@booking.Note</td>
+                        <td>@booking.Status</td>
+                        <td>@(booking.PaymentReceived ? "Yes" : "No")</td>
+                        <td>@booking.BookingDate.ToShortDateString()</td>
+                        <td>
+                            <a asp-controller="Booking" asp-action="Edit" asp-route-id="@booking.BookingId" class="btn btn-sm btn-warning">
+                                Update
+                            </a>
+                        </td>
+
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

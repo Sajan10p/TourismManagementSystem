@@ -1,0 +1,122 @@
+﻿<!-- TravelAgencyDashboard.cshtml -->
+@model IEnumerable<TourismManagementSystem.Models.TourPackage>
+@{
+    ViewData["Title"] = "Dashboard";
+    var tourCount = Model.Count();
+}
+<div class="mt-4">
+    <a asp-controller="Account" asp-action="Login" class="btn btn-secondary">
+        ← Back to Home
+    </a>
+</div>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="container py-4">
+    <!-- Header & Actions -->
+    <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-2">
+        <div>
+            <h2 class="fw-bold text-primary">Travel Agency Dashboard</h2>
+            <p class="text-muted small">Manage your packages and track performance</p>
+        </div>
+        <div class="mb-4">
+            <a asp-action="Create" asp-controller="TourPackage" class="btn btn-success me-2">
+                <i class="bi bi-plus-circle"></i> New Package
+            </a>
+            <a asp-action="Index" asp-controller="TourPackage" class="btn btn-success me-2">
+                <i class="bi bi-plus-circle"></i> View Listing
+            </a>
+            <a asp-action="AgencyBookings" asp-controller="Home" class="btn btn-success me-2">
+                <i class="bi bi-plus-circle"></i> View Bookings
+            </a>
+            <a asp-controller="Contact" asp-action="Messages" class="btn btn-outline-secondary">View Contacts</a>
+
+            
+
+            <a asp-action="ViewFeedback" asp-controller="Home" class="btn btn-outline-primary">
+                <i class="bi bi-chat-left-text"></i> View Feedback
+            </a>
+        </div>
+    </div>
+
+    <!-- Summary Card -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card bg-primary text-white shadow-sm">
+                <div class="card-body text-center">
+                    <h6 class="card-title">Total Tour Packages</h6>
+                    <h3 class="fw-bold">@tourCount</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <canvas id="bookingChart" height="120"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tour Cards -->
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+        @foreach (var p in Model)
+        {
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    @if (!string.IsNullOrEmpty(p.ImagePath))
+                    {
+                        <img src="@p.ImagePath" class="card-img-top" style="height: 160px; object-fit: cover;">
+                    }
+                    else
+                    {
+                        <div class="bg-light text-muted text-center py-4">No Image</div>
+                    }
+                    <div class="card-body">
+                        <h5 class="card-title">@p.Title</h5>
+                        <p><i class="bi bi-cash"></i> Price: $@p.Price</p>
+                        <p><i class="bi bi-calendar"></i> Date: @p.AvailableDate.ToShortDateString()</p>
+                        <p><i class="bi bi-people"></i> Max Group: @p.MaxGroupSize</p>
+                    </div>
+                    <div class="card-footer bg-white d-flex justify-content-between">
+                        <a asp-action="Edit" asp-controller="TourPackage" class="btn btn-outline-warning btn-sm">
+                            <i class="bi bi-pencil"></i> Edit
+                        </a>
+                        <a asp-action="Delete" asp-controller="TourPackage" class="btn btn-outline-danger btn-sm">
+                            <i class="bi bi-trash"></i> Delete
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const ctx = document.getElementById('bookingChart');
+        const bookingChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                datasets: [{
+                    label: 'Monthly Bookings',
+                    data: [12, 19, 22, 30, 25, 35], // Replace with dynamic data if needed
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                    fill: true,
+                    tension: 0.3,
+                    pointRadius: 4,
+                    pointBackgroundColor: 'rgba(75, 192, 192, 1)'
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+    </script>
+}

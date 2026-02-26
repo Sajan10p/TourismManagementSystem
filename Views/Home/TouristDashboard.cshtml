@@ -1,0 +1,54 @@
+﻿@model IEnumerable<TourismManagementSystem.Models.TourPackage>
+
+@{
+    ViewData["Title"] = "Tourist Dashboard";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <a asp-action="Index" asp-controller="Home" class="btn btn-outline-dark">
+            ← Back to Home
+        </a>
+        <h2 class="text-center flex-grow-1">Welcome, Tourist!</h2>
+        <a asp-controller="Booking" asp-action="Index" class="btn btn-dark ms-auto">
+            My Bookings
+        </a>
+        <a asp-action="Index" asp-controller="FeedBack" class="btn btn-outline-primary">
+            <i class="bi bi-chat-left-text"></i> View Feedback
+        </a>
+        <a asp-controller="Contact" asp-action="Index" class="btn btn-outline-info ms-2">Contact</a>
+
+    </div>
+
+    <p class="text-muted text-center mb-4 fs-5">
+        Browse and book from our <strong>latest adventures and curated tours</strong> below.
+    </p>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        @foreach (var tour in Model)
+        {
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    <img src="@tour.ImagePath" class="card-img-top" alt="Tour Image" style="height: 200px; object-fit: cover;">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">@tour.Title</h5>
+                        <p class="card-text text-muted">@tour.Description</p>
+                        <ul class="list-unstyled">
+                            <li><strong>Price:</strong> $@tour.Price</li>
+                            <li><strong>Tour Date:</strong> @tour.AvailableDate.ToShortDateString()</li>
+                            <li><strong>Max Group Size:</strong> @tour.MaxGroupSize</li>
+                        </ul>
+                    </div>
+                    <div class="card-footer d-flex justify-content-between">
+                        <a asp-controller="Booking" asp-action="Create" asp-route-packageId="@tour.TourPackageId" class="btn btn-primary btn-sm">
+                            Book Now
+                        </a>
+                        <a asp-controller="Feedback" asp-action="Create" asp-route-packageId="@tour.TourPackageId" class="btn btn-outline-secondary btn-sm">
+                            Give Feedback
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

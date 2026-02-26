@@ -1,0 +1,17 @@
+﻿@model IEnumerable<Feedback>
+
+<h2>Your Feedback</h2>
+<a asp-controller="Home" asp-action="TouristDashboard" class="btn btn-secondary">
+        ← Back
+        </a>
+<table class="table">
+    <tr><th>Package</th><th>Rating</th><th>Comment</th></tr>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.TourPackage.Title</td>
+            <td>@item.Rating</td>
+            <td>@item.Comment</td>
+        </tr>
+    }
+</table>

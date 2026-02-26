@@ -1,0 +1,66 @@
+﻿@model TourismManagementSystem.ViewModels.LoginViewModel
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+<style>
+    .login-background {
+        background: url('/images/loginbg.jpg') no-repeat center center;
+        background-size: cover;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .login-card {
+        background-color: rgba(255, 255, 255, 0.9);
+        padding: 40px;
+        border-radius: 10px;
+        width: 100%;
+        max-width: 400px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+    }
+
+        .login-card input {
+            border-radius: 6px;
+        }
+
+        .login-card h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+</style>
+<div class="page-bg">
+<div class="login-background">
+    <div class="login-card">
+        <h2>Login</h2>
+        <form asp-action="Login">
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label">Email</label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label">Password</label>
+                <input asp-for="Password" class="form-control" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3 text-center">
+                <button type="submit" class="btn btn-primary w-100">Login</button>
+            </div>
+
+            <p class="text-center">
+                Don't have an account? <a asp-action="Register" class="text-primary">Register here</a>
+            </p>
+        </form>
+    </div>
+</div>
+    </div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

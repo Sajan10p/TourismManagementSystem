@@ -1,0 +1,32 @@
+﻿@model TourismManagementSystem.Models.Booking
+
+@{
+    ViewData["Title"] = "Update Booking Status";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4">Update Booking for @Model.FullName</h2>
+
+    <form asp-action="Edit" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="BookingId" />
+
+        <div class="mb-3">
+            <label asp-for="Status" class="form-label">Status</label>
+            <select asp-for="Status" class="form-control">
+                <option>Pending</option>
+                <option>Confirmed</option>
+                <option>Completed</option>
+                <option>Cancelled</option>
+            </select>
+        </div>
+
+        <div class="mb-3 form-check">
+            <input asp-for="PaymentReceived" class="form-check-input" type="checkbox" />
+            <label asp-for="PaymentReceived" class="form-check-label">Payment Received</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Update</button>
+        <a asp-action="AgencyBookings" asp-controller="Home" class="btn btn-secondary">Back</a>
+    </form>
+</div>
